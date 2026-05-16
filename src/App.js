@@ -13,11 +13,14 @@ import Account from './components/Account';
 import Navigation from './components/Navigation';
 import BackButton from './components/BackButton';
 import ProductDetails from './components/ProductDetails';
-import { CartProvider } from "./context/CartContext";
+import { AuthProvider } from './context/AuthContext';
+import { CartProvider } from './context/CartContext';
+
 function App() {
   return (
-    <CartProvider>
-      <Router>
+    <AuthProvider>
+      <CartProvider>
+        <Router>
         <div className="App">
           <Routes>
             <Route path="/" element={<Login />} />
@@ -33,6 +36,7 @@ function App() {
         </div>
       </Router>
     </CartProvider>
+  </AuthProvider>
   );
 }
 

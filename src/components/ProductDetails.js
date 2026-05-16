@@ -15,9 +15,13 @@ function ProductDetails() {
 
   const isLiked = likes.includes(product.id);
 
+  const handleImageError = (event) => {
+    event.target.src = 'https://via.placeholder.com/600x400?text=Image+Unavailable';
+  };
+
   return (
     <div style={styles.container}>
-      <img src={product.image} alt={product.title} style={styles.image} />
+      <img src={product.image} alt={product.title} style={styles.image} onError={handleImageError} loading="lazy" />
       <h2>{product.title}</h2>
       <p style={styles.price}>${product.price}</p>
       <p>{product.description}</p>

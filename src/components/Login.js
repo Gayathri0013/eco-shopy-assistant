@@ -1,6 +1,7 @@
 // src/components/Login.js
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
 
 function Login() {
   const [activeTab, setActiveTab] = useState('login');
@@ -13,64 +14,45 @@ function Login() {
   const [loginError, setLoginError] = useState('');
   const [signupError, setSignupError] = useState('');
   const navigate = useNavigate();
+  const { login, signup } = useContext(AuthContext);
 
-  const getUsers = () => {
-    return JSON.parse(localStorage.getItem("ecoUsers") || "[]");
-  };
-
-  const saveUsers = (users) => {
-    localStorage.setItem("ecoUsers", JSON.stringify(users));
-  };
-
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setLoginError('');
 
-    const users = getUsers();
-    const user = users.find((u) => u.email === loginEmail.toLowerCase() && u.password === loginPassword);
-
-    if (user) {
+    try {
+      await login(loginEmail, loginPassword);
       navigate('/main');
-    } else {
-      setLoginError("Invalid email or password.");
+    } catch (error) {
+      setLoginError(error.message || 'Invalid email or password.');
     }
   };
 
-  const handleSignup = (e) => {
+  const handleSignup = async (e) => {
     e.preventDefault();
     setSignupError('');
 
     if (!signupName || !signupEmail || !signupPassword || !signupConfirmPassword) {
-      setSignupError("Please fill out all fields.");
+      setSignupError('Please fill out all fields.');
       return;
     }
 
     if (signupPassword !== signupConfirmPassword) {
-      setSignupError("Passwords do not match.");
+      setSignupError('Passwords do not match.');
       return;
     }
 
     if (signupPassword.length < 6) {
-      setSignupError("Password must be at least 6 characters.");
+      setSignupError('Password must be at least 6 characters.');
       return;
     }
 
-    let users = getUsers();
-    if (users.find((u) => u.email === signupEmail.toLowerCase())) {
-      setSignupError("Email already registered.");
-      return;
+    try {
+      await signup(signupName, signupEmail, signupPassword);
+      navigate('/main');
+    } catch (error) {
+      setSignupError(error.message || 'Unable to create account.');
     }
-
-    users.push({ name: signupName, email: signupEmail.toLowerCase(), password: signupPassword });
-    saveUsers(users);
-    alert(`Welcome ${signupName}, your account has been created! Please log in.`);
-    
-    // Reset form and switch to login
-    setSignupName('');
-    setSignupEmail('');
-    setSignupPassword('');
-    setSignupConfirmPassword('');
-    setActiveTab('login');
   };
 
   return (

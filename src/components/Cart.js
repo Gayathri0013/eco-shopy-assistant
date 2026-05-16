@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 
 function Cart() {
-  const { cartItems, updateQuantity, removeFromCart } = useContext(CartContext);
+  const { cartItems, updateQuantity, removeFromCart, createOrder, loading } = useContext(CartContext);
 
   if (cartItems.length === 0) {
     return (
@@ -13,7 +13,6 @@ function Cart() {
     );
   }
 
-  // Calculate total price
   const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   return (
@@ -36,6 +35,9 @@ function Cart() {
       ))}
 
       <h2 style={styles.total}>Total: ${total.toFixed(2)}</h2>
+      <button style={styles.checkoutBtn} onClick={createOrder} disabled={loading}>
+        {loading ? 'Placing Order…' : 'Place Order'}
+      </button>
     </div>
   );
 }
@@ -80,6 +82,16 @@ const styles = {
     marginTop: "20px",
     fontSize: "1.5rem",
     color: "#388e3c"
+  },
+  checkoutBtn: {
+    marginTop: "20px",
+    padding: "12px 22px",
+    borderRadius: "8px",
+    background: "#00897b",
+    color: "#fff",
+    border: "none",
+    cursor: "pointer",
+    fontSize: "1rem",
   }
 };
 
