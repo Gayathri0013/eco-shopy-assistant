@@ -115,12 +115,13 @@ const removeCartItem = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Cart not found' });
     }
 
-    const item = cart.cartItems.id(itemId);
-    if (!item) {
+    const beforeLength = cart.cartItems.length;
+    cart.cartItems = cart.cartItems.filter((item) => String(item._id) !== String(itemId));
+
+    if (cart.cartItems.length === beforeLength) {
       return res.status(404).json({ success: false, message: 'Cart item not found' });
     }
 
-    item.remove();
     await cart.save();
 
     const populatedCart = await cart.populate('cartItems.product', 'title price image category');

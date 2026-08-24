@@ -5,7 +5,7 @@ export const products = {
       title: "Bamboo Cutting Board",
       price: 25,
       description: "Durable, eco-friendly cutting board made from bamboo.",
-      image: "https://images.unsplash.com/photo-1601050690597-84a394ef502d?auto=format&fit=crop&w=600&q=80",
+      image: "https://rukminim3.flixcart.com/image/480/640/xif0q/cutting-board/g/s/6/yes-bamboo-wooden-cutting-board-with-handle-medium-revolution-enriched-0-original-imahfs3vjh4ttnh6.jpeg?q=90",
       alt: "Bamboo Cutting Board"
     },
     {
@@ -13,7 +13,7 @@ export const products = {
       title: "Organic Cotton Pillow",
       price: 35,
       description: "Soft pillow crafted with organic cotton.",
-      image: "https://images.unsplash.com/photo-1616627988394-d85f113fb39f?auto=format&fit=crop&w=600&q=80",
+      image: "https://tiimg.tistatic.com/fp/1/008/208/machine-washable-plain-colored-square-cotton-pillow-for-home-446.jpg",
       alt: "Organic Cotton Pillow"
     },
     {
@@ -21,7 +21,7 @@ export const products = {
       title: "Recycled Glass Vase",
       price: 30,
       description: "Handmade vase from recycled glass.",
-      image: "https://images.unsplash.com/photo-1616627562317-9a72d27a9c67?auto=format&fit=crop&w=600&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREdjRmUlmeSEvd6SB0qLsPd_YGXwd0UmiYBk3E9SdDyg&s=10",
       alt: "Recycled Glass Vase"
     },
     {
@@ -45,7 +45,7 @@ export const products = {
       title: "Bamboo Utensil Set",
       price: 20,
       description: "Reusable bamboo utensils for everyday use.",
-      image: "https://images.unsplash.com/photo-1616628054204-9e22fbfbb1e5?auto=format&fit=crop&w=600&q=80",
+      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFWpKIKk8j0W1l6gTcYhmVmPWhQfbP_frsLsUy665rqA&s",
       alt: "Bamboo Utensil Set"
     },
     {

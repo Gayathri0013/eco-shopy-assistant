@@ -109,15 +109,22 @@ header p {
 
 .card img {
   width: 100%;
-  max-height: 180px;
+  height: 220px;
   object-fit: cover;
   border-radius: 14px;
   margin-bottom: 16px;
+  display: block;
+  background: #e9f7ee;
 }
 
 .card h2 {
   margin-bottom: 10px;
   font-size: 1.3rem;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .card p {

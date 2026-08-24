@@ -68,14 +68,20 @@ export function CartProvider({ children }) {
       return false;
     }
 
+    const normalizedProduct = {
+      ...product,
+      id: product?.id || product?._id || product?.productId,
+      image: product?.image || product?.img || '',
+    };
+
     setLoading(true);
     try {
       const response = await authFetch('/cart', {
         method: 'POST',
         body: JSON.stringify({
-          productId: product.id || product._id,
+          productId: normalizedProduct.id,
           quantity,
-          product,
+          product: normalizedProduct,
         }),
       });
       const cart = normalizeCart(response.data?.cartItems || []);
@@ -148,6 +154,7 @@ export function CartProvider({ children }) {
       });
       const order = response.data;
       setOrders((prev) => [...prev, order]);
+      setCartItems([]);
       await loadCart();
       return order;
     } catch (error) {
